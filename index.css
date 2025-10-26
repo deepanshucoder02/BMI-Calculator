@@ -1,0 +1,253 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    padding: 40px;
+    width: 100%;
+    max-width: 800px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1 {
+    color: #764ba2;
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 1.2rem;
+}
+
+.calculator {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+    .calculator {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+.input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.input-group {
+    position: relative;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+    font-size: 1.1rem;
+}
+
+input {
+    width: 100%;
+    padding: 15px 60px 15px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+input:focus {
+    border-color: #764ba2;
+    background: white;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+}
+
+.unit {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(20%);
+    color: #666;
+    font-weight: 600;
+}
+
+.calculate-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 16px 30px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.calculate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(118, 75, 162, 0.3);
+}
+
+.result-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.bmi-circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    box-shadow: 0 10px 25px rgba(118, 75, 162, 0.3);
+}
+
+.bmi-value {
+    font-size: 3rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.bmi-label {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.category-info {
+    text-align: center;
+}
+
+#category-title {
+    color: #764ba2;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+#category-desc {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.bmi-scale {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.scale-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.scale-item:hover {
+    transform: translateX(5px);
+}
+
+.underweight {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.normal {
+    background: #e8f5e8;
+    color: #2e7d32;
+}
+
+.overweight {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+.obese {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.info-section {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 5px solid #764ba2;
+}
+
+.info-section h3 {
+    color: #764ba2;
+    margin-bottom: 15px;
+}
+
+.info-section p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.health-tips h4 {
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.health-tips ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.health-tips li {
+    padding: 8px 0;
+    color: #666;
+    position: relative;
+    padding-left: 25px;
+}
+
+.health-tips li:before {
+    content: "✓";
+    color: #764ba2;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+/* Active state for scale items */
+.scale-item.active {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
